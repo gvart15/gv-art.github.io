@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GV-ART | Links, Commissions & Portfolio</title>
+    <!-- Iconos de FontAwesome (Gratuito y ligero) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f111a;
+            --card-bg: #1a1d2e;
+            --card-hover: #252942;
+            --accent: #7c4dff;
+            --accent-glow: rgba(124, 77, 255, 0.35);
+            --text-main: #ffffff;
+            --text-muted: #9aa0b8;
+            --border-color: #2c314d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at top, #1e1b38 0%, #0f111a 65%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+        }
+
+        /* Perfil */
+        .avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent);
+            box-shadow: 0 0 20px var(--accent-glow);
+            margin-bottom: 15px;
+            background-color: var(--card-bg);
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .bio {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: rgba(46, 204, 113, 0.15);
+            color: #2ecc71;
+            border: 1px solid rgba(46, 204, 113, 0.4);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 28px;
+        }
+
+        /* Categorías */
+        .section-title {
+            text-align: left;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin: 22px 0 10px 4px;
+            font-weight: 700;
+        }
+
+        /* Botones principales */
+        .link-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            text-decoration: none;
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .link-card:hover {
+            background-color: var(--card-hover);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .link-card.featured {
+            background: linear-gradient(135deg, #281e4d 0%, #1a1d2e 100%);
+            border-color: var(--accent);
+        }
+
+        .link-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-align: left;
+        }
+
+        .link-icon {
+            font-size: 1.3rem;
+            width: 28px;
+            text-align: center;
+            color: #b39ddb;
+        }
+
+        .link-title {
+            font-weight: 600;
+            font-size: 1rem;
+            display: block;
+        }
+
+        .link-sub {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .arrow {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Cuadrícula para redes sociales */
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .social-mini {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .social-mini:hover {
+            background-color: var(--card-hover);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        footer {
+            margin-top: 40px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Reemplaza "avatar.png" con el nombre de tu imagen o una URL -->
+        <img src="avatar.png" alt="GV-ART Avatar" class="avatar" onerror="this.src='https://via.placeholder.com/150/7c4dff/ffffff?text=GV-ART'">
+        
+        <h1>✦ GV-ART ✦</h1>
+        <p class="bio">Digital Illustrator & Character Designer<br>Anime • Adoptables • YCH • Commissions</p>
+        <div class="status-badge">● Commissions & Adoptables OPEN</div>
+
+        <!-- BLOQUE 1: TIENDA Y COMISIONES -->
+        <div class="section-title">Commissions & Adoptables</div>
+
+        <a href="https://vgen.co/gv-art" target="_blank" rel="noopener" class="link-card featured">
+            <div class="link-left">
+                <i class="fa-solid fa-palette link-icon" style="color: #7c4dff;"></i>
+                <div>
+                    <span class="link-title">VGen (Commissions & Shop)</span>
+                    <span class="link-sub">Order custom art & YCHs safely</span>
+                </div>
+            </div>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+        </a>
+
+        <a href="https://www.deviantart.com/gv-art" target="_blank" rel="noopener" class="link-card">
+            <div class="link-left">
+                <i class="fa-brands fa-deviantart link-icon"></i>
+                <div>
+                    <span class="link-title">DeviantArt</span>
+                    <span class="link-sub">Adoptable auctions & full gallery</span>
+                </div>
+            </div>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+        </a>
+
+        <a href="https://www.furaffinity.net/user/gv-art/" target="_blank" rel="noopener" class="link-card">
+            <div class="link-left">
+                <i class="fa-solid fa-paw link-icon"></i>
+                <div>
+                    <span class="link-title">Fur Affinity</span>
+                    <span class="link-sub">Character designs & adopts</span>
+                </div>
+            </div>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+        </a>
+
+        <!-- BLOQUE 2: PORTAFOLIO Y VIDEOS -->
+        <div class="section-title">Portfolio & Speedpaints</div>
+
+        <a href="https://www.youtube.com/@gv-art15" target="_blank" rel="noopener" class="link-card">
+            <div class="link-left">
+                <i class="fa-brands fa-youtube link-icon" style="color: #ff4d4d;"></i>
+                <div>
+                    <span class="link-title">YouTube (@gv-art15)</span>
+                    <span class="link-sub">Speedpaints & live drawing sessions</span>
+                </div>
+            </div>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+        </a>
+
+        <a href="https://www.artstation.com/gv-art" target="_blank" rel="noopener" class="link-card">
+            <div class="link-left">
+                <i class="fa-brands fa-artstation link-icon"></i>
+                <div>
+                    <span class="link-title">ArtStation</span>
+                    <span class="link-sub">Selected illustration portfolio</span>
+                </div>
+            </div>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+        </a>
+
+        <a href="https://gv-art.newgrounds.com/" target="_blank" rel="noopener" class="link-card">
+            <div class="link-left">
+                <i class="fa-solid fa-gamepad link-icon"></i>
+                <div>
+                    <span class="link-title">Newgrounds</span>
+                    <span class="link-sub">Illustrations & art archive</span>
+                </div>
+            </div>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+        </a>
+
+        <!-- BLOQUE 3: REDES SOCIALES -->
+        <div class="section-title">Social Media</div>
+
+        <div class="social-grid">
+            <a href="https://bsky.app/profile/gv-art.bsky.social" target="_blank" rel="noopener" class="social-mini">
+                <i class="fa-solid fa-cloud" style="color: #38bdf8;"></i> Bluesky
+            </a>
+            <a href="https://twitter.com/gvart1" target="_blank" rel="noopener" class="social-mini">
+                <i class="fa-brands fa-x-twitter"></i> X / Twitter
+            </a>
+            <a href="https://www.instagram.com/gvartgarvel/" target="_blank" rel="noopener" class="social-mini">
+                <i class="fa-brands fa-instagram" style="color: #f43f5e;"></i> Instagram
+            </a>
+            <a href="https://www.facebook.com/gvart01/" target="_blank" rel="noopener" class="social-mini">
+                <i class="fa-brands fa-facebook" style="color: #3b82f6;"></i> Facebook
+            </a>
+        </div>
+
+        <footer>
+            © 2026 GV-ART • All Rights Reserved
+        </footer>
+    </div>
+
+</body>
+</html>
