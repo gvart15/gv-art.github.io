@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GV-ART | Links, Commissions & Portfolio</title>
-    <!-- Iconos de FontAwesome (Gratuito y ligero) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         :root {
@@ -13,6 +12,8 @@
             --card-hover: #252942;
             --accent: #7c4dff;
             --accent-glow: rgba(124, 77, 255, 0.35);
+            --discord: #5865F2;
+            --discord-glow: rgba(88, 101, 242, 0.35);
             --text-main: #ffffff;
             --text-muted: #9aa0b8;
             --border-color: #2c314d;
@@ -76,7 +77,7 @@
             border-radius: 20px;
             font-size: 0.8rem;
             font-weight: 600;
-            margin-bottom: 28px;
+            margin-bottom: 24px;
         }
 
         /* Categorías */
@@ -95,6 +96,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            width: 100%;
             background-color: var(--card-bg);
             border: 1px solid var(--border-color);
             color: var(--text-main);
@@ -103,6 +105,7 @@
             border-radius: 12px;
             margin-bottom: 12px;
             transition: all 0.2s ease;
+            cursor: pointer;
         }
 
         .link-card:hover {
@@ -110,6 +113,18 @@
             border-color: var(--accent);
             transform: translateY(-2px);
             box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Contacto Principal: Discord */
+        .link-card.discord-primary {
+            background: linear-gradient(135deg, rgba(88, 101, 242, 0.28) 0%, #1a1d2e 100%);
+            border: 1.5px solid var(--discord);
+            box-shadow: 0 4px 18px var(--discord-glow);
+        }
+
+        .link-card.discord-primary:hover {
+            background: linear-gradient(135deg, rgba(88, 101, 242, 0.42) 0%, #252942 100%);
+            border-color: #7983f5;
         }
 
         .link-card.featured {
@@ -125,7 +140,7 @@
         }
 
         .link-icon {
-            font-size: 1.3rem;
+            font-size: 1.35rem;
             width: 28px;
             text-align: center;
             color: #b39ddb;
@@ -142,12 +157,23 @@
             color: var(--text-muted);
         }
 
+        .copy-pill {
+            background-color: rgba(88, 101, 242, 0.25);
+            border: 1px solid rgba(88, 101, 242, 0.6);
+            color: #c7ceff;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 8px;
+            white-space: nowrap;
+        }
+
         .arrow {
             color: var(--text-muted);
             font-size: 0.9rem;
         }
 
-        /* Cuadrícula para redes sociales */
+        /* Cuadrícula 2x2 para redes sociales */
         .social-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -187,14 +213,27 @@
 <body>
 
     <div class="container">
-        <!-- Reemplaza "avatar.png" con el nombre de tu imagen o una URL -->
         <img src="GV-ART.jpg" alt="GV-ART Avatar" class="avatar" onerror="this.src='https://via.placeholder.com/150/7c4dff/ffffff?text=GV-ART'">
         
         <h1>✦ GV-ART ✦</h1>
         <p class="bio">Digital Illustrator & Character Designer<br>Anime • Adoptables • YCH • Commissions</p>
         <div class="status-badge">● Commissions & Adoptables OPEN</div>
 
-        <!-- BLOQUE 1: TIENDA Y COMISIONES -->
+        <!-- BLOQUE 1: CONTACTO PRINCIPAL (DISCORD) -->
+        <div class="section-title">Direct Contact (Fastest Response)</div>
+
+        <button type="button" class="link-card discord-primary" onclick="copyDiscord()">
+            <div class="link-left">
+                <i class="fa-brands fa-discord link-icon" style="color: #5865F2; font-size: 1.5rem;"></i>
+                <div>
+                    <span class="link-title" id="discord-title">Discord: gv-art#8454</span>
+                    <span class="link-sub" id="discord-sub">DM for commissions, adoptables & inquiries</span>
+                </div>
+            </div>
+            <span class="copy-pill" id="discord-badge"><i class="fa-regular fa-copy"></i> Copy</span>
+        </button>
+
+        <!-- BLOQUE 2: TIENDA Y COMISIONES -->
         <div class="section-title">Commissions & Adoptables</div>
 
         <a href="https://vgen.co/gv-art" target="_blank" rel="noopener" class="link-card featured">
@@ -230,7 +269,7 @@
             <i class="fa-solid fa-chevron-right arrow"></i>
         </a>
 
-        <!-- BLOQUE 2: PORTAFOLIO Y VIDEOS -->
+        <!-- BLOQUE 3: PORTAFOLIO Y VIDEOS -->
         <div class="section-title">Portfolio & Speedpaints</div>
 
         <a href="https://www.youtube.com/@gv-art15" target="_blank" rel="noopener" class="link-card">
@@ -266,7 +305,7 @@
             <i class="fa-solid fa-chevron-right arrow"></i>
         </a>
 
-        <!-- BLOQUE 3: REDES SOCIALES -->
+        <!-- BLOQUE 4: REDES SOCIALES -->
         <div class="section-title">Social Media</div>
 
         <div class="social-grid">
@@ -288,6 +327,32 @@
             © 2026 GV-ART • All Rights Reserved
         </footer>
     </div>
+
+    <script>
+        function copyDiscord() {
+            const username = "gv-art#8454";
+            navigator.clipboard.writeText(username).then(() => {
+                const badge = document.getElementById("discord-badge");
+                const sub = document.getElementById("discord-sub");
+                const originalBadge = badge.innerHTML;
+                const originalSub = sub.innerText;
+
+                badge.innerHTML = "✅ Copied!";
+                badge.style.background = "rgba(46, 204, 113, 0.25)";
+                badge.style.borderColor = "#2ecc71";
+                badge.style.color = "#2ecc71";
+                sub.innerText = "Username copied! Paste it in Discord";
+
+                setTimeout(() => {
+                    badge.innerHTML = originalBadge;
+                    badge.style.background = "";
+                    badge.style.borderColor = "";
+                    badge.style.color = "";
+                    sub.innerText = originalSub;
+                }, 2500);
+            });
+        }
+    </script>
 
 </body>
 </html>
