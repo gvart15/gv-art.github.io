@@ -1,358 +1,241 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GV-ART | Links, Commissions & Portfolio</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-        :root {
-            --bg-color: #0f111a;
-            --card-bg: #1a1d2e;
-            --card-hover: #252942;
-            --accent: #7c4dff;
-            --accent-glow: rgba(124, 77, 255, 0.35);
-            --discord: #5865F2;
-            --discord-glow: rgba(88, 101, 242, 0.35);
-            --text-main: #ffffff;
-            --text-muted: #9aa0b8;
-            --border-color: #2c314d;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            background-image: radial-gradient(circle at top, #1e1b38 0%, #0f111a 65%);
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 40px 20px;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 480px;
-            text-align: center;
-        }
-
-        /* Perfil */
-        .avatar {
-            width: 110px;
-            height: 110px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid var(--accent);
-            box-shadow: 0 0 20px var(--accent-glow);
-            margin-bottom: 15px;
-            background-color: var(--card-bg);
-        }
-
-        h1 {
-            font-size: 1.6rem;
-            letter-spacing: 1px;
-            margin-bottom: 6px;
-        }
-
-        .bio {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 12px;
-            line-height: 1.4;
-        }
-
-        .status-badge {
-            display: inline-block;
-            background: rgba(46, 204, 113, 0.15);
-            color: #2ecc71;
-            border: 1px solid rgba(46, 204, 113, 0.4);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            margin-bottom: 24px;
-        }
-
-        /* Categorías */
-        .section-title {
-            text-align: left;
-            font-size: 0.78rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: var(--text-muted);
-            margin: 22px 0 10px 4px;
-            font-weight: 700;
-        }
-
-        /* Botones principales */
-        .link-card {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            width: 100%;
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            color: var(--text-main);
-            text-decoration: none;
-            padding: 14px 18px;
-            border-radius: 12px;
-            margin-bottom: 12px;
-            transition: all 0.2s ease;
-            cursor: pointer;
-        }
-
-        .link-card:hover {
-            background-color: var(--card-hover);
-            border-color: var(--accent);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
-        }
-
-        /* Contacto Principal: Discord */
-        .link-card.discord-primary {
-            background: linear-gradient(135deg, rgba(88, 101, 242, 0.28) 0%, #1a1d2e 100%);
-            border: 1.5px solid var(--discord);
-            box-shadow: 0 4px 18px var(--discord-glow);
-        }
-
-        .link-card.discord-primary:hover {
-            background: linear-gradient(135deg, rgba(88, 101, 242, 0.42) 0%, #252942 100%);
-            border-color: #7983f5;
-        }
-
-        .link-card.featured {
-            background: linear-gradient(135deg, #281e4d 0%, #1a1d2e 100%);
-            border-color: var(--accent);
-        }
-
-        .link-left {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            text-align: left;
-        }
-
-        .link-icon {
-            font-size: 1.35rem;
-            width: 28px;
-            text-align: center;
-            color: #b39ddb;
-        }
-
-        .link-title {
-            font-weight: 600;
-            font-size: 1rem;
-            display: block;
-        }
-
-        .link-sub {
-            font-size: 0.78rem;
-            color: var(--text-muted);
-        }
-
-        .copy-pill {
-            background-color: rgba(88, 101, 242, 0.25);
-            border: 1px solid rgba(88, 101, 242, 0.6);
-            color: #c7ceff;
-            font-size: 0.75rem;
-            font-weight: 600;
-            padding: 5px 10px;
-            border-radius: 8px;
-            white-space: nowrap;
-        }
-
-        .arrow {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        /* Cuadrícula 2x2 para redes sociales */
-        .social-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-            margin-top: 8px;
-        }
-
-        .social-mini {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            color: var(--text-main);
-            text-decoration: none;
-            padding: 12px;
-            border-radius: 10px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: all 0.2s ease;
-        }
-
-        .social-mini:hover {
-            background-color: var(--card-hover);
-            border-color: var(--accent);
-            transform: translateY(-2px);
-        }
-
-        footer {
-            margin-top: 40px;
-            font-size: 0.78rem;
-            color: var(--text-muted);
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0a12">
+  <meta name="description" content="GV-ART — Digital Illustrator & Character Designer. Adoptables, YCH, commissions and portfolio.">
+  <title>GV-ART — Digital Illustrator & Character Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0a12;
+      --surface: rgba(25, 22, 38, .78);
+      --surface-2: #191626;
+      --line: rgba(255,255,255,.10);
+      --text: #f8f6ff;
+      --muted: #aaa5bc;
+      --purple: #a78bfa;
+      --pink: #fb83c7;
+      --cyan: #73d8e8;
+      --green: #65e6a5;
+      --radius: 22px;
+      --shadow: 0 22px 70px rgba(0,0,0,.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh; color: var(--text);
+      background:
+        radial-gradient(ellipse at 12% 5%, rgba(124, 82, 220, .22), transparent 35rem),
+        radial-gradient(ellipse at 90% 35%, rgba(224, 82, 165, .12), transparent 30rem),
+        var(--bg);
+      font-family: "DM Sans", sans-serif;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .14;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+      z-index: -1;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .page { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 28px 0 48px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 42px; }
+    .brand { display: flex; align-items: center; gap: 11px; font: 700 1rem "Space Grotesk", sans-serif; letter-spacing: .12em; }
+    .brand-mark { width: 35px; height: 35px; display: grid; place-items: center; border-radius: 12px; color: #130f1e; background: linear-gradient(135deg,var(--purple),var(--pink)); box-shadow: 0 0 25px rgba(167,139,250,.35); }
+    .top-note { color: var(--muted); font-size: .82rem; }
+    .hero {
+      position: relative; display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 34px;
+      padding: clamp(28px, 6vw, 66px); border: 1px solid var(--line); border-radius: 32px;
+      background: linear-gradient(120deg, rgba(34,28,53,.94), rgba(18,16,29,.86));
+      box-shadow: var(--shadow); overflow: hidden; isolation: isolate;
+    }
+    .hero::before { content:""; position:absolute; width:420px; height:420px; border-radius:50%; right:-120px; top:-210px; background:rgba(167,139,250,.17); filter:blur(5px); z-index:-1; }
+    .hero::after { content:""; position:absolute; width:300px; height:300px; border-radius:50%; right:15%; bottom:-250px; background:rgba(251,131,199,.15); filter:blur(8px); z-index:-1; }
+    .eyebrow { display:inline-flex; align-items:center; gap:9px; color:#d5c9ff; text-transform:uppercase; letter-spacing:.18em; font-size:.72rem; font-weight:800; margin-bottom:18px; }
+    .eyebrow::before { content:""; width:24px; height:1px; background:var(--pink); }
+    h1 { font:700 clamp(3rem, 8vw, 5.6rem)/.94 "Space Grotesk", sans-serif; letter-spacing:-.075em; margin-bottom:18px; }
+    h1 span { background:linear-gradient(100deg,#fff 12%,#c8b5ff 54%,#ff9bd3); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .bio { max-width:510px; color:#c2bdd0; line-height:1.7; font-size:1.02rem; }
+    .chips { display:flex; flex-wrap:wrap; gap:9px; margin:22px 0 24px; }
+    .chip { border:1px solid var(--line); border-radius:999px; padding:8px 12px; color:#ddd7ec; background:rgba(255,255,255,.045); font-size:.78rem; }
+    .chip i { color:var(--purple); margin-right:6px; }
+    .status { display:inline-flex; align-items:center; gap:9px; padding:10px 14px; border-radius:999px; color:#a5f5c9; border:1px solid rgba(101,230,165,.28); background:rgba(45,180,112,.10); font-size:.82rem; font-weight:700; }
+    .pulse { width:8px; height:8px; background:var(--green); border-radius:50%; box-shadow:0 0 0 5px rgba(101,230,165,.12); }
+    .portrait-wrap { display:flex; justify-content:center; position:relative; }
+    .portrait-halo { position:absolute; width:min(310px, 75vw); aspect-ratio:1; border-radius:50%; background:conic-gradient(from 25deg,var(--purple),var(--pink),var(--cyan),var(--purple)); filter:blur(1px); opacity:.85; }
+    .portrait { position:relative; width:min(285px, 68vw); aspect-ratio:1; object-fit:cover; border-radius:50%; padding:5px; background:#171324; border:1px solid rgba(255,255,255,.35); box-shadow:0 0 70px rgba(167,139,250,.25); }
+    .portrait-fallback { position:relative; width:min(285px,68vw); aspect-ratio:1; border-radius:50%; display:none; place-items:center; background:linear-gradient(145deg,#342650,#151221 65%); border:5px solid #29213d; font:700 3rem "Space Grotesk"; color:#d8c8ff; box-shadow:0 0 70px rgba(167,139,250,.25); }
+    .section { margin-top:46px; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:16px; margin:0 2px 17px; }
+    .section-kicker { color:var(--pink); text-transform:uppercase; letter-spacing:.18em; font-size:.68rem; font-weight:800; margin-bottom:6px; }
+    h2 { font:700 clamp(1.35rem,3vw,1.8rem) "Space Grotesk",sans-serif; letter-spacing:-.04em; }
+    .section-desc { color:var(--muted); font-size:.82rem; }
+    .link-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }
+    .link-card {
+      min-width:0; display:flex; align-items:center; justify-content:space-between; gap:14px; padding:18px 19px;
+      border:1px solid var(--line); border-radius:18px; background:var(--surface); backdrop-filter:blur(14px);
+      transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease;
+    }
+    .link-card:hover { transform:translateY(-4px); border-color:rgba(190,165,255,.65); background:rgba(43,36,62,.92); box-shadow:0 14px 35px rgba(0,0,0,.22); }
+    .link-card.featured { border-color:rgba(167,139,250,.55); background:linear-gradient(110deg,rgba(124,86,201,.23),rgba(25,22,38,.85)); }
+    .link-card.discord { border-color:rgba(88,101,242,.6); background:linear-gradient(110deg,rgba(88,101,242,.2),rgba(25,22,38,.85)); cursor:pointer; text-align:left; color:var(--text); width:100%; }
+    .link-left { display:flex; align-items:center; gap:14px; min-width:0; }
+    .icon-box { flex:0 0 44px; width:44px; height:44px; display:grid; place-items:center; border-radius:14px; background:rgba(167,139,250,.12); color:#c8b5ff; font-size:1.22rem; }
+    .discord .icon-box { background:rgba(88,101,242,.18); color:#9ca6ff; }
+    .youtube .icon-box { color:#ff7777; background:rgba(255,77,77,.12); }
+    .link-title { display:block; font-weight:800; font-size:.94rem; margin-bottom:4px; }
+    .link-sub { display:block; color:var(--muted); font-size:.77rem; line-height:1.4; }
+    .arrow { color:#777188; font-size:.8rem; transition:transform .2s ease; }
+    .link-card:hover .arrow { transform:translateX(4px); color:#d7c8ff; }
+    .copy-pill { flex-shrink:0; border:1px solid rgba(156,166,255,.35); border-radius:9px; padding:7px 10px; color:#cbd0ff; background:rgba(88,101,242,.14); font-size:.72rem; font-weight:800; }
+    .social-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+    .social { display:flex; align-items:center; justify-content:center; gap:9px; padding:15px 10px; border:1px solid var(--line); border-radius:15px; background:rgba(25,22,38,.72); color:#e7e2f0; font-size:.83rem; font-weight:700; transition:.2s ease; }
+    .social:hover { transform:translateY(-3px); border-color:rgba(251,131,199,.55); background:rgba(53,37,59,.8); }
+    .social i { font-size:1.05rem; color:var(--purple); }
+    .social.x i { color:#fff; } .social.instagram i { color:#ff8eb9; } .social.facebook i { color:#79aaff; } .social.bluesky i { color:#73d8e8; }
+    .contact-strip { margin-top:42px; padding:24px; border-radius:22px; border:1px solid rgba(251,131,199,.25); background:linear-gradient(110deg,rgba(251,131,199,.10),rgba(167,139,250,.10)); display:flex; align-items:center; justify-content:space-between; gap:18px; }
+    .contact-strip p { color:var(--muted); font-size:.85rem; margin-top:5px; }
+    .contact-cta { white-space:nowrap; display:inline-flex; align-items:center; gap:9px; padding:12px 17px; border-radius:12px; color:#18111f; background:linear-gradient(100deg,#d2baff,#ffacd8); font-size:.82rem; font-weight:900; transition:transform .2s ease; }
+    .contact-cta:hover { transform:translateY(-2px); }
+    footer { display:flex; justify-content:space-between; gap:15px; color:#777286; font-size:.75rem; padding:28px 3px 0; }
+    .reveal { opacity:0; transform:translateY(16px); animation:rise .65s ease forwards; }
+    .delay-1 { animation-delay:.08s; } .delay-2 { animation-delay:.16s; } .delay-3 { animation-delay:.24s; }
+    @keyframes rise { to { opacity:1; transform:translateY(0); } }
+    @media (max-width:760px) {
+      .page { width:min(100% - 28px,560px); padding-top:18px; }
+      .topbar { margin-bottom:22px; }
+      .hero { grid-template-columns:1fr; text-align:center; gap:28px; padding:34px 22px; }
+      .hero-copy { order:2; } .portrait-wrap { order:1; }
+      .eyebrow { justify-content:center; } .bio { margin:auto; } .chips { justify-content:center; }
+      .section-head { align-items:start; flex-direction:column; gap:5px; }
+      .social-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width:520px) {
+      .page { width:calc(100% - 24px); }
+      .top-note { display:none; }
+      .link-grid { grid-template-columns:1fr; gap:10px; }
+      .link-card { padding:15px; }
+      .contact-strip { align-items:flex-start; flex-direction:column; }
+      .contact-cta { width:100%; justify-content:center; }
+      footer { flex-direction:column; text-align:center; }
+      .section { margin-top:36px; }
+    }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation:none!important; transition:none!important; } .reveal { opacity:1; transform:none; } }
+  </style>
 </head>
 <body>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="GV-ART home"><span class="brand-mark">✦</span> GV—ART</a>
+      <span class="top-note">Independent digital artist · Character design</span>
+    </header>
 
-    <div class="container">
-        <img src="GV-ART.jpg" alt="GV-ART Avatar" class="avatar" onerror="this.src='https://via.placeholder.com/150/7c4dff/ffffff?text=GV-ART'">
-        
-        <h1>✦ GV-ART ✦</h1>
-        <p class="bio">Digital Illustrator & Character Designer<br>Anime • Adoptables • YCH • Commissions</p>
-        <div class="status-badge">● Commissions & Adoptables OPEN</div>
-
-        <!-- BLOQUE 1: CONTACTO PRINCIPAL (DISCORD) -->
-        <div class="section-title">Direct Contact (Fastest Response)</div>
-
-        <button type="button" class="link-card discord-primary" onclick="copyDiscord()">
-            <div class="link-left">
-                <i class="fa-brands fa-discord link-icon" style="color: #5865F2; font-size: 1.5rem;"></i>
-                <div>
-                    <span class="link-title" id="discord-title">Discord: gv-art#8454</span>
-                    <span class="link-sub" id="discord-sub">DM for commissions, adoptables & inquiries</span>
-                </div>
-            </div>
-            <span class="copy-pill" id="discord-badge"><i class="fa-regular fa-copy"></i> Copy</span>
-        </button>
-
-        <!-- BLOQUE 2: TIENDA Y COMISIONES -->
-        <div class="section-title">Commissions & Adoptables</div>
-
-        <a href="https://vgen.co/gv-art" target="_blank" rel="noopener" class="link-card featured">
-            <div class="link-left">
-                <i class="fa-solid fa-palette link-icon" style="color: #7c4dff;"></i>
-                <div>
-                    <span class="link-title">VGen (Commissions & Shop)</span>
-                    <span class="link-sub">Order custom art & YCHs safely</span>
-                </div>
-            </div>
-            <i class="fa-solid fa-chevron-right arrow"></i>
-        </a>
-
-        <a href="https://www.deviantart.com/gv-art" target="_blank" rel="noopener" class="link-card">
-            <div class="link-left">
-                <i class="fa-brands fa-deviantart link-icon"></i>
-                <div>
-                    <span class="link-title">DeviantArt</span>
-                    <span class="link-sub">Adoptable auctions & full gallery</span>
-                </div>
-            </div>
-            <i class="fa-solid fa-chevron-right arrow"></i>
-        </a>
-
-        <a href="https://www.furaffinity.net/user/gv-art/" target="_blank" rel="noopener" class="link-card">
-            <div class="link-left">
-                <i class="fa-solid fa-paw link-icon"></i>
-                <div>
-                    <span class="link-title">Fur Affinity</span>
-                    <span class="link-sub">Character designs & adopts</span>
-                </div>
-            </div>
-            <i class="fa-solid fa-chevron-right arrow"></i>
-        </a>
-
-        <!-- BLOQUE 3: PORTAFOLIO Y VIDEOS -->
-        <div class="section-title">Portfolio & Speedpaints</div>
-
-        <a href="https://www.youtube.com/@gv-art15" target="_blank" rel="noopener" class="link-card">
-            <div class="link-left">
-                <i class="fa-brands fa-youtube link-icon" style="color: #ff4d4d;"></i>
-                <div>
-                    <span class="link-title">YouTube (@gv-art15)</span>
-                    <span class="link-sub">Speedpaints & live drawing sessions</span>
-                </div>
-            </div>
-            <i class="fa-solid fa-chevron-right arrow"></i>
-        </a>
-
-        <a href="https://www.artstation.com/gv-art" target="_blank" rel="noopener" class="link-card">
-            <div class="link-left">
-                <i class="fa-brands fa-artstation link-icon"></i>
-                <div>
-                    <span class="link-title">ArtStation</span>
-                    <span class="link-sub">Selected illustration portfolio</span>
-                </div>
-            </div>
-            <i class="fa-solid fa-chevron-right arrow"></i>
-        </a>
-
-        <a href="https://gv-art.newgrounds.com/" target="_blank" rel="noopener" class="link-card">
-            <div class="link-left">
-                <i class="fa-solid fa-gamepad link-icon"></i>
-                <div>
-                    <span class="link-title">Newgrounds</span>
-                    <span class="link-sub">Illustrations & art archive</span>
-                </div>
-            </div>
-            <i class="fa-solid fa-chevron-right arrow"></i>
-        </a>
-
-        <!-- BLOQUE 4: REDES SOCIALES -->
-        <div class="section-title">Social Media</div>
-
-        <div class="social-grid">
-            <a href="https://bsky.app/profile/gv-art.bsky.social" target="_blank" rel="noopener" class="social-mini">
-                <i class="fa-solid fa-cloud" style="color: #38bdf8;"></i> Bluesky
-            </a>
-            <a href="https://twitter.com/gvart1" target="_blank" rel="noopener" class="social-mini">
-                <i class="fa-brands fa-x-twitter"></i> X / Twitter
-            </a>
-            <a href="https://www.instagram.com/gvartgarvel/" target="_blank" rel="noopener" class="social-mini">
-                <i class="fa-brands fa-instagram" style="color: #f43f5e;"></i> Instagram
-            </a>
-            <a href="https://www.facebook.com/gvart01/" target="_blank" rel="noopener" class="social-mini">
-                <i class="fa-brands fa-facebook" style="color: #3b82f6;"></i> Facebook
-            </a>
+    <section class="hero reveal">
+      <div class="hero-copy">
+        <div class="eyebrow">Digital art · Original characters</div>
+        <h1>GV<span>-ART</span></h1>
+        <p class="bio">Digital Illustrator & Character Designer creating expressive characters, original designs and fantasy-inspired artwork.</p>
+        <div class="chips">
+          <span class="chip"><i class="fa-solid fa-wand-magic-sparkles"></i> Adoptables</span>
+          <span class="chip"><i class="fa-solid fa-pen-nib"></i> Commissions</span>
+          <span class="chip"><i class="fa-solid fa-image"></i> YCH</span>
+          <span class="chip"><i class="fa-solid fa-film"></i> Speedpaints</span>
         </div>
+        <div class="status"><span class="pulse"></span> Commissions & Adoptables OPEN</div>
+      </div>
+      <div class="portrait-wrap">
+        <div class="portrait-halo"></div>
+        <img src="GV-ART.jpg" alt="GV-ART artist avatar" class="portrait" onerror="this.style.display='none';document.getElementById('portraitFallback').style.display='grid';">
+        <div class="portrait-fallback" id="portraitFallback" aria-label="GV-ART">GV✦</div>
+      </div>
+    </section>
 
-        <footer>
-            © 2026 GV-ART • All Rights Reserved
-        </footer>
-    </div>
+    <section class="section reveal delay-1">
+      <div class="section-head"><div><div class="section-kicker">Let's work together</div><h2>Commissions & Adoptables</h2></div><p class="section-desc">Explore artwork, purchase a design or get in touch.</p></div>
+      <div class="link-grid">
+        <button type="button" class="link-card discord" onclick="copyDiscord()" aria-label="Copy Discord username">
+          <span class="link-left"><span class="icon-box"><i class="fa-brands fa-discord"></i></span><span><span class="link-title">Discord · gv-art#8454</span><span class="link-sub" id="discord-sub">Direct contact for commissions & inquiries</span></span></span>
+          <span class="copy-pill" id="discord-badge"><i class="fa-regular fa-copy"></i> Copy</span>
+        </button>
+        <a href="https://vgen.co/gv-art" target="_blank" rel="noopener noreferrer" class="link-card featured">
+          <span class="link-left"><span class="icon-box"><i class="fa-solid fa-palette"></i></span><span><span class="link-title">VGen · Commissions & Shop</span><span class="link-sub">Order custom art and YCHs</span></span></span><i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+        </a>
+        <a href="https://www.deviantart.com/gv-art" target="_blank" rel="noopener noreferrer" class="link-card">
+          <span class="link-left"><span class="icon-box"><i class="fa-brands fa-deviantart"></i></span><span><span class="link-title">DeviantArt</span><span class="link-sub">Adoptable auctions & full gallery</span></span></span><i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+        </a>
+        <a href="https://www.furaffinity.net/user/gv-art/" target="_blank" rel="noopener noreferrer" class="link-card">
+          <span class="link-left"><span class="icon-box"><i class="fa-solid fa-paw"></i></span><span><span class="link-title">Fur Affinity</span><span class="link-sub">Character designs & adopts</span></span></span><i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+        </a>
+      </div>
+    </section>
 
-    <script>
-        function copyDiscord() {
-            const username = "gv-art#8454";
-            navigator.clipboard.writeText(username).then(() => {
-                const badge = document.getElementById("discord-badge");
-                const sub = document.getElementById("discord-sub");
-                const originalBadge = badge.innerHTML;
-                const originalSub = sub.innerText;
+    <section class="section reveal delay-2">
+      <div class="section-head"><div><div class="section-kicker">See the process</div><h2>Portfolio & Speedpaints</h2></div><p class="section-desc">Selected work, videos and art archive.</p></div>
+      <div class="link-grid">
+        <a href="https://www.youtube.com/@gv-art15" target="_blank" rel="noopener noreferrer" class="link-card youtube">
+          <span class="link-left"><span class="icon-box"><i class="fa-brands fa-youtube"></i></span><span><span class="link-title">YouTube · @gv-art15</span><span class="link-sub">Speedpaints & drawing sessions</span></span></span><i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+        </a>
+        <a href="https://www.artstation.com/gv-art" target="_blank" rel="noopener noreferrer" class="link-card">
+          <span class="link-left"><span class="icon-box"><i class="fa-brands fa-artstation"></i></span><span><span class="link-title">ArtStation</span><span class="link-sub">Selected illustration portfolio</span></span></span><i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+        </a>
+        <a href="https://gv-art.newgrounds.com/" target="_blank" rel="noopener noreferrer" class="link-card">
+          <span class="link-left"><span class="icon-box"><i class="fa-solid fa-gamepad"></i></span><span><span class="link-title">Newgrounds</span><span class="link-sub">Illustrations & art archive</span></span></span><i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+        </a>
+      </div>
+    </section>
 
-                badge.innerHTML = "✅ Copied!";
-                badge.style.background = "rgba(46, 204, 113, 0.25)";
-                badge.style.borderColor = "#2ecc71";
-                badge.style.color = "#2ecc71";
-                sub.innerText = "Username copied! Paste it in Discord";
+    <section class="section reveal delay-3">
+      <div class="section-head"><div><div class="section-kicker">Follow my work</div><h2>Social Media</h2></div><p class="section-desc">New artwork, updates and announcements.</p></div>
+      <div class="social-grid">
+        <a class="social bluesky" href="https://bsky.app/profile/gv-art.bsky.social" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-cloud"></i> Bluesky</a>
+        <a class="social x" href="https://twitter.com/gvart1" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter"></i> X / Twitter</a>
+        <a class="social instagram" href="https://www.instagram.com/gvartgarvel/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i> Instagram</a>
+        <a class="social facebook" href="https://www.facebook.com/gvart01/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook"></i> Facebook</a>
+      </div>
+    </section>
 
-                setTimeout(() => {
-                    badge.innerHTML = originalBadge;
-                    badge.style.background = "";
-                    badge.style.borderColor = "";
-                    badge.style.color = "";
-                    sub.innerText = originalSub;
-                }, 2500);
-            });
+    <section class="contact-strip reveal">
+      <div><h2>Have a character idea?</h2><p>Let's bring your next original character to life. Send me a message to discuss your project.</p></div>
+      <a class="contact-cta" href="https://vgen.co/gv-art" target="_blank" rel="noopener noreferrer">Start a commission <i class="fa-solid fa-arrow-right"></i></a>
+    </section>
+
+    <footer><span>© 2026 GV-ART · All Rights Reserved</span><span>Made with creativity ✦</span></footer>
+  </main>
+
+  <script>
+    async function copyDiscord() {
+      const username = "gv-art#8454";
+      const badge = document.getElementById("discord-badge");
+      const sub = document.getElementById("discord-sub");
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(username);
+        } else {
+          const field = document.createElement("textarea");
+          field.value = username; field.style.position = "fixed"; field.style.opacity = "0";
+          document.body.appendChild(field); field.select();
+          const copied = document.execCommand("copy"); field.remove();
+          if (!copied) throw new Error("Copy unavailable");
         }
-    </script>
-
+        badge.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+        sub.textContent = "Username copied — paste it in Discord.";
+        badge.style.color = "#a5f5c9";
+        badge.style.borderColor = "rgba(101,230,165,.5)";
+        window.setTimeout(() => {
+          badge.innerHTML = '<i class="fa-regular fa-copy"></i> Copy';
+          sub.textContent = "Direct contact for commissions & inquiries";
+          badge.style.color = ""; badge.style.borderColor = "";
+        }, 2500);
+      } catch (error) {
+        sub.textContent = "Discord username: " + username;
+      }
+    }
+  </script>
 </body>
 </html>
