@@ -236,3 +236,287 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
 }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="GV-ART home"><span class="mark">GV</span>GV-ART</a>
+    <div class="nav-right">
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#work-links">Links</a></li>
+          <li id="nav-gallery" hidden><a href="#work">Gallery</a></li>
+          <li><a href="#follow">Follow</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="nav-cta" data-copy><i class="fa-brands fa-discord"></i> <span class="lbl">Discord</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <div class="kicker">Digital Art · Character Design</div>
+      <h1>GV<span class="o">-ART</span></h1>
+      <p class="lead">Digital illustrator and character designer crafting expressive original characters, adoptables, YCHs and fantasy-inspired artwork.</p>
+      <div class="btns">
+        <button type="button" class="btn dc" data-copy><i class="fa-brands fa-discord"></i> <span class="lbl">DM on Discord</span></button>
+        <a class="btn main" href="https://vgen.co/gv-art" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-palette"></i> Order on VGen</a>
+      </div>
+      <div class="status"><span class="pulse"></span> Commissions &amp; adoptables open</div>
+    </div>
+
+    <div class="portrait">
+      <div class="frame">
+        <img src="GV-ART.jpg" alt="GV-ART logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <div class="fb">GV</div>
+      </div>
+      <div class="tag-float">YCH &amp; Adopts</div>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="track">
+      <span><i class="fa-solid fa-star"></i>Adoptables</span><span><i class="fa-solid fa-star"></i>Commissions</span><span><i class="fa-solid fa-star"></i>YCH</span><span><i class="fa-solid fa-star"></i>Speedpaints</span><span><i class="fa-solid fa-star"></i>Original Characters</span>
+      <span><i class="fa-solid fa-star"></i>Adoptables</span><span><i class="fa-solid fa-star"></i>Commissions</span><span><i class="fa-solid fa-star"></i>YCH</span><span><i class="fa-solid fa-star"></i>Speedpaints</span><span><i class="fa-solid fa-star"></i>Original Characters</span>
+    </div>
+  </div>
+
+  <!-- LINKS -->
+  <section class="wrap reveal" id="work-links">
+    <div class="head">
+      <h2>Find my work</h2>
+      <p>Message me on Discord for the fastest reply, order on VGen, or browse my galleries.</p>
+    </div>
+    <div class="bento">
+      <a class="tile big" href="https://vgen.co/gv-art" target="_blank" rel="noopener noreferrer">
+        <i class="fa-solid fa-arrow-up-right-from-square ar"></i>
+        <span class="ic"><i class="fa-solid fa-palette"></i></span>
+        <span class="meta">
+          <span class="t">Commissions &amp; shop on VGen</span>
+          <span class="s">Order custom art, character sheets and YCHs safely.</span>
+        </span>
+      </a>
+      <button type="button" class="tile w2 dc" data-copy style="--c:#5865f2" aria-label="Copy Discord username gv-art#8454">
+        <i class="fa-regular fa-copy ar" id="dc-icon"></i>
+        <span class="ic"><i class="fa-brands fa-discord"></i></span>
+        <span class="meta">
+          <span class="t">gv-art#8454</span>
+          <span class="s">Primary contact · fastest reply for commissions &amp; adopts</span>
+          <span class="pill" id="dc-pill"><i class="fa-regular fa-copy"></i> Tap to copy</span>
+        </span>
+      </button>
+      <a class="tile" style="--c:#05cc47" href="https://www.deviantart.com/gv-art" target="_blank" rel="noopener noreferrer">
+        <i class="fa-solid fa-arrow-up-right-from-square ar"></i>
+        <span class="ic"><i class="fa-brands fa-deviantart"></i></span>
+        <span class="meta"><span class="t">DeviantArt</span><span class="s">Adopt auctions &amp; gallery</span></span>
+      </a>
+      <a class="tile" style="--c:#f08a2c" href="https://www.furaffinity.net/user/gv-art/" target="_blank" rel="noopener noreferrer">
+        <i class="fa-solid fa-arrow-up-right-from-square ar"></i>
+        <span class="ic"><i class="fa-solid fa-paw"></i></span>
+        <span class="meta"><span class="t">Fur Affinity</span><span class="s">Designs &amp; adopts</span></span>
+      </a>
+      <a class="tile" style="--c:#e64a3b" href="https://portfolio.commishes.com/user/gv-art/" target="_blank" rel="noopener noreferrer">
+        <i class="fa-solid fa-arrow-up-right-from-square ar"></i>
+        <span class="ic"><i class="fa-solid fa-gavel"></i></span>
+        <span class="meta"><span class="t">Commishes</span><span class="s">YCH &amp; adopt auctions</span></span>
+      </a>
+      <a class="tile" style="--c:#0096fa" href="https://www.pixiv.net/en/users/37016254" target="_blank" rel="noopener noreferrer">
+        <i class="fa-solid fa-arrow-up-right-from-square ar"></i>
+        <span class="ic"><span class="pixiv-mark" aria-hidden="true">P</span></span>
+        <span class="meta"><span class="t">Pixiv</span><span class="s">Anime illustrations &amp; gallery</span></span>
+      </a>
+      <a class="tile" style="--c:#ff3b3b" href="https://www.youtube.com/@gv-art15" target="_blank" rel="noopener noreferrer">
+        <i class="fa-solid fa-arrow-up-right-from-square ar"></i>
+        <span class="ic"><i class="fa-brands fa-youtube"></i></span>
+        <span class="meta"><span class="t">YouTube · @gv-art15</span><span class="s">Speedpaints &amp; live drawing</span></span>
+      </a>
+      <a class="tile" style="--c:#13aff0" href="https://www.artstation.com/gv-art" target="_blank" rel="noopener noreferrer">
+        <i class="fa-solid fa-arrow-up-right-from-square ar"></i>
+        <span class="ic"><i class="fa-brands fa-artstation"></i></span>
+        <span class="meta"><span class="t">ArtStation</span><span class="s">Illustration portfolio</span></span>
+      </a>
+      <a class="tile" style="--c:#e8a317" href="https://gv-art.newgrounds.com/" target="_blank" rel="noopener noreferrer">
+        <i class="fa-solid fa-arrow-up-right-from-square ar"></i>
+        <span class="ic"><i class="fa-solid fa-gamepad"></i></span>
+        <span class="meta"><span class="t">Newgrounds</span><span class="s">Art archive</span></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- GALLERY: stays hidden until you add images to WORKS below -->
+  <section class="wrap reveal" id="work" hidden>
+    <div class="head">
+      <h2>Gallery</h2>
+      <p>A few favorites. Tap an image to view full size.</p>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="masonry" id="masonry"></div>
+  </section>
+
+  <!-- SOCIAL -->
+  <section class="wrap reveal" id="follow">
+    <div class="head">
+      <h2>Follow along</h2>
+      <p>New artwork, WIPs and open slot announcements.</p>
+    </div>
+    <div class="socials">
+      <a class="soc" style="--c:#1185fe" href="https://bsky.app/profile/gv-art.bsky.social" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-cloud"></i> Bluesky</a>
+      <a class="soc" style="--c:#2b2f33" href="https://twitter.com/gvart1" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter"></i> X / Twitter</a>
+      <a class="soc" style="--c:#e1306c" href="https://www.instagram.com/gvartgarvel/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i> Instagram</a>
+      <a class="soc" style="--c:#1877f2" href="https://www.facebook.com/gvart01/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook"></i> Facebook</a>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="wrap reveal" id="contact">
+    <div class="cta">
+      <h2>Have a character idea?</h2>
+      <p>Let's bring your next original character to life. Reach out on Discord or book directly on VGen.</p>
+      <div class="btns">
+        <button type="button" class="btn dc" data-copy><i class="fa-brands fa-discord"></i> <span class="lbl">Copy Discord</span></button>
+        <a class="btn main" href="https://vgen.co/gv-art" target="_blank" rel="noopener noreferrer">Start on VGen <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="wrap">
+  <span>© 2026 GV-ART · All rights reserved</span>
+  <span>Digital art &amp; character design ✦</span>
+</footer>
+
+<dialog id="lightbox">
+  <div class="lb-box">
+    <button type="button" id="closeLb" aria-label="Close">✕</button>
+    <img alt="">
+    <p></p>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"><i class="fa-solid fa-check"></i> Discord copied: gv-art#8454</div>
+
+<script>
+/* ===== GALLERY: add your images here and the section + nav link appear automatically =====
+   Example:
+   { src: "art/01.jpg", title: "Spider Girl Adoptable", tag: "Adoptables" },
+   { src: "art/02.jpg", title: "Fantasy Commission", tag: "Commissions" }
+*/
+const WORKS = [
+];
+
+(function(){
+  /* Copy Discord */
+  const USER = "gv-art#8454";
+  const toast = document.getElementById("toast");
+  const dcPill = document.getElementById("dc-pill");
+  const dcIcon = document.getElementById("dc-icon");
+  const labels = [...document.querySelectorAll("[data-copy] .lbl")];
+  const originals = labels.map(l => l.textContent);
+  let timer;
+
+  function done(){
+    labels.forEach(l => l.textContent = "Copied!");
+    if(dcPill){ dcPill.innerHTML = '<i class="fa-solid fa-check"></i> Copied!'; dcPill.classList.add("ok"); }
+    if(dcIcon){ dcIcon.className = "fa-solid fa-check ar"; }
+    toast.classList.add("show");
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      labels.forEach((l, i) => l.textContent = originals[i]);
+      if(dcPill){ dcPill.innerHTML = '<i class="fa-regular fa-copy"></i> Tap to copy'; dcPill.classList.remove("ok"); }
+      if(dcIcon){ dcIcon.className = "fa-regular fa-copy ar"; }
+      toast.classList.remove("show");
+    }, 2400);
+  }
+
+  function legacy(){
+    const f = document.createElement("textarea");
+    f.value = USER; f.style.cssText = "position:fixed;opacity:0";
+    document.body.appendChild(f); f.select();
+    try{ document.execCommand("copy"); }catch(e){}
+    f.remove(); done();
+  }
+
+  document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => {
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(USER).then(done, legacy);
+    } else {
+      legacy();
+    }
+  }));
+
+  /* Spotlight hover on Bento tiles */
+  document.querySelectorAll(".tile:not(.big)").forEach(tile => {
+    tile.addEventListener("pointermove", e => {
+      const r = tile.getBoundingClientRect();
+      tile.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      tile.style.setProperty("--my", `${e.clientY - r.top}px`);
+    });
+  });
+
+  /* Scroll reveal */
+  const reveals = document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window){
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => io.observe(el));
+  } else {
+    reveals.forEach(el => el.classList.add("in"));
+  }
+
+  /* Gallery (only activates when WORKS has items) */
+  if(!WORKS.length) return;
+  const sec = document.getElementById("work");
+  const navGallery = document.getElementById("nav-gallery");
+  const grid = document.getElementById("masonry");
+  const bar = document.getElementById("filters");
+  const lb = document.getElementById("lightbox");
+  sec.hidden = false;
+  if(navGallery) navGallery.hidden = false;
+
+  function draw(tag){
+    grid.innerHTML = "";
+    WORKS.filter(w => tag === "All" || w.tag === tag).forEach(w => {
+      const f = document.createElement("figure");
+      f.tabIndex = 0;
+      f.innerHTML = '<img loading="lazy" alt=""><figcaption></figcaption>';
+      f.querySelector("img").src = w.src;
+      f.querySelector("img").alt = w.title || "GV-ART artwork";
+      f.querySelector("figcaption").textContent = w.title || "";
+      const open = () => {
+        lb.querySelector("img").src = w.src;
+        lb.querySelector("img").alt = w.title || "";
+        lb.querySelector("p").textContent = w.title || "";
+        lb.showModal();
+      };
+      f.addEventListener("click", open);
+      f.addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); open(); } });
+      grid.appendChild(f);
+    });
+  }
+
+  const tags = ["All", ...new Set(WORKS.map(w => w.tag).filter(Boolean))];
+  if(tags.length > 2){
+    tags.forEach((t, i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = t; b.setAttribute("aria-pressed", i === 0);
+      b.addEventListener("click", () => {
+        bar.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+        draw(t);
+      });
+      bar.appendChild(b);
+    });
+  }
+  draw("All");
+  document.getElementById("closeLb").addEventListener("click", () => lb.close());
+  lb.addEventListener("click", e => { if(e.target === lb) lb.close(); });
+})();
+</script>
+</body>
+</html>
